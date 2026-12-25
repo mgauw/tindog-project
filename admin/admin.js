@@ -35,10 +35,10 @@ login.onsubmit = async event => {
   const button = login.querySelector("button");
   button.disabled = true;
   status.textContent = "Проверяем доступ…";
-  const username = login.elements.username.value.trim().toLowerCase();
-  const password = login.elements.password.value;
-  login.elements.password.value = "";
   try {
+    const username = login.elements.username.value.trim().toLowerCase();
+    const password = login.elements.password.value;
+    login.elements.password.value = "";
     if (!/^[a-z0-9_-]{1,40}$/.test(username)) {
       status.textContent = "Неверный логин или пароль.";
       return;
