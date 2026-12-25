@@ -25,3 +25,22 @@ button:disabled { opacity: .6; cursor: wait; }
 #remove { background: #fff0ef; color: #aa233e; }
 #logout { background: transparent; text-decoration: underline; }
 :focus-visible { outline: 3px solid #bd385c; outline-offset: 2px; }
+label span { color: #655f6a; font-size: .875rem; }
+#picture { font-size: .875rem; }
+#preview { margin-top: 1rem; max-width: 100%; max-height: 12rem; border-radius: .8rem; }
+#clear-photo, #open-history { background: #f4eff9; color: #443051; }
+dialog {
+  width: min(95vw, 58rem); max-height: 90vh; border: none; color: inherit;
+  border-radius: 1.3rem; padding: clamp(1rem, 3vw, 2rem);
+}
+dialog::backdrop { background: #21192f88; }
+h2 { margin: 0; font-size: 1.3rem; }
+#close-history { width: 2.5rem; height: 2.5rem; padding: 0; margin: 0; font-size: 1.4rem; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; text-align: left; width: 100%; font-size: .9rem; }
+th, td { padding: .8rem .6rem; border-bottom: 1px solid #ebe5ef; vertical-align: top; }
+th { background: #f8f6fa; }
+td:first-child { min-width: 12rem; max-width: 23rem; overflow-wrap: anywhere; white-space: pre-line; }
+td img { display: block; max-width: 100%; max-height: 10rem; border-radius: .5rem; margin-top: .6rem; }
+td button { width: auto; display: block; font-size: .8rem; margin-top: .5rem; padding: .4rem .6rem; }
+td[data-state="active"] { color: #087149; font-weight: bold; }

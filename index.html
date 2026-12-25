@@ -6,13 +6,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TinDog</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  <link rel="stylesheet" href="./css/style.css?v=2">
-  <script type="module" src="./js/notice.js"></script>
+  <link rel="stylesheet" href="./css/style.css?v=4">
+  <script type="module" src="./js/notice.js?v=4"></script>
   <script defer src="./js/animations.js"></script>
 </head>
 
 <body>
-  <aside id="announcement" role="status" class="bg-dark text-white text-center px-3 py-2 fw-semibold text-break" hidden></aside>
+  <aside id="announcement" role="status" hidden>
+    <div class="container notice-wrap">
+      <div class="notice-copy">
+        <span class="notice-label">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M3 9h5l10-5v15L8 14H3zM5 14l2 6h3l-2-6M21 9v4"/>
+          </svg>
+          TinDog news
+        </span>
+        <p id="notice-text" dir="auto"></p>
+      </div>
+      <img id="notice-photo" alt="" hidden>
+    </div>
+  </aside>
 
   <!-- Title -->
   <section id="title" class="gradient-background">

@@ -23,7 +23,7 @@ export function watchNotice(show, onError) {
     loading = true;
     const started = performance.now();
     try {
-      const [notice] = await request("/rest/v1/rpc/tindog_notice", {});
+      const [notice] = await request("/rest/v1/rpc/tindog_banner", {});
       const left = Number(notice?.remaining_ms) - (performance.now() - started);
       clearTimeout(expiry);
       if (left > 0) {
@@ -47,8 +47,31 @@ export function watchNotice(show, onError) {
   return refresh;
 }
 
+export async function photoURL(id, token) {
+  const data = await request("/rest/v1/rpc/tindog_photo", { notice_id: id }, token);
+  return data ? "data:image/jpeg;base64," + data.replace(/\s/g, "") : null;
+}
+
 const banner = document.querySelector("#announcement");
-if (banner) watchNotice(notice => {
-  banner.textContent = notice?.message || "";
-  banner.hidden = !notice;
-});
+if (banner) {
+  const photo = document.querySelector("#notice-photo");
+  let currentId;
+  watchNotice(async notice => {
+    if (notice && currentId === notice.id) return;
+    currentId = notice?.id;
+    banner.hidden = !notice;
+    document.querySelector("#notice-text").textContent = notice?.message || "";
+    photo.hidden = true;
+    photo.removeAttribute("src");
+    if (!notice?.has_photo) return;
+    try {
+      const src = await photoURL(notice.id);
+      if (src && currentId === notice.id) {
+        photo.src = src;
+        photo.hidden = false;
+      }
+    } catch {
+      if (currentId === notice.id) currentId = undefined;
+    }
+  });
+}

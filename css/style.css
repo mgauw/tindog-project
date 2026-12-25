@@ -76,3 +76,49 @@
 @media (prefers-reduced-motion: reduce) {
   .gradient-background { animation: none; }
 }
+
+#announcement {
+  color: #fff;
+  background: radial-gradient(ellipse at top right, #502c59, transparent 72%), #21192f;
+  border-bottom: 5px solid #ffda68;
+}
+.notice-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  padding: 1.5rem;
+}
+.notice-copy { max-width: 48rem; min-width: 0; text-align: center; }
+.notice-label {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .28rem .85rem;
+  background: #ffda68;
+  color: #21192f;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-radius: 2rem;
+}
+#notice-text {
+  margin: .65rem 0 0;
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  font-weight: 750;
+  line-height: 1.25;
+  text-wrap: balance;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+#notice-photo {
+  max-width: 36%;
+  max-height: 13rem;
+  border-radius: 1rem;
+  box-shadow: 0 6px 20px #09041755;
+}
+@media (max-width: 640px) {
+  .notice-wrap { flex-direction: column; padding: 1.15rem; }
+  #notice-photo { max-width: 100%; max-height: 11rem; }
+}
