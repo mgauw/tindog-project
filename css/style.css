@@ -32,3 +32,47 @@
   justify-content: center;
   align-items: center;
 }
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #title h1,
+  #title p,
+  #title .d-grid,
+  #title img {
+    animation: rise-in 600ms cubic-bezier(.2, .7, .3, 1) backwards;
+  }
+
+  #title p { animation-delay: 80ms; }
+  #title .d-grid { animation-delay: 160ms; }
+  #title img { animation-duration: 800ms; }
+  #title { overflow: clip; }
+
+  .btn,
+  #pricing .card,
+  #features .icon-square {
+    transition: transform 200ms ease, box-shadow 200ms ease,
+                color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover { transform: translateY(-2px); }
+    #features .col:hover .icon-square { transform: rotate(-6deg) scale(1.07); }
+    #pricing .card:hover {
+      transform: translateY(-5px);
+      /* Bootstrap's shadow-sm utility uses !important. */
+      box-shadow: 0 12px 26px rgba(35, 23, 40, .13) !important;
+    }
+  }
+
+  .btn:active { transform: scale(.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-background { animation: none; }
+}
