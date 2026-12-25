@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Объявление · TinDog</title>
+  <link rel="stylesheet" href="admin.css">
+  <script type="module" src="admin.js"></script>
+</head>
+<body>
+  <main>
+    <header><strong>TinDog</strong><a href="../">На сайт ↗</a></header>
+    <section>
+      <h1>Объявление</h1>
+      <p id="status" role="status">Проверяем подключение…</p>
+      <form id="login" hidden>
+        <label>Электронная почта<input name="email" type="email" autocomplete="username" required></label>
+        <button>Получить код</button>
+      </form>
+      <form id="verify" hidden>
+        <label>Код из письма<input name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" required></label>
+        <button>Войти</button>
+      </form>
+      <button id="back" type="button" hidden>Вернуться ко входу</button>
+      <form id="editor" hidden>
+        <div id="current" aria-live="polite"></div>
+        <label>Текст на главной странице<textarea name="message" maxlength="240" rows="3" required></textarea></label>
+        <label>Время показа в минутах<input type="number" name="minutes" value="60" min="1" max="10080" required></label>
+        <small>От 1 минуты до 7 дней. Новое объявление заменит текущее.</small>
+        <button id="publish">Опубликовать</button>
+        <button type="button" id="remove" hidden>Снять объявление</button>
+      </form>
+      <button type="button" id="logout" hidden>Выйти</button>
+    </section>
+  </main>
+</body>
+</html>
