@@ -3,8 +3,7 @@ import { configured, request, watchNotice } from "../js/notice.js";
 const byId = id => document.getElementById(id);
 const login = byId("login"), editor = byId("editor"), logout = byId("logout");
 const status = byId("status"), remove = byId("remove"), publish = byId("publish");
-const verify = byId("verify"), back = byId("back");
-let token, refresh, sessionTimer, email;
+let token, refresh, sessionTimer;
 
 login.hidden = !configured;
 status.textContent = configured ? "Войдите в аккаунт администратора." : "База данных ещё не подключена.";
@@ -15,8 +14,8 @@ function signOut(message) {
   token = null;
   if (previous) request("/auth/v1/logout?scope=local", {}, previous).catch(() => {});
   editor.reset();
-  verify.reset();
-  verify.hidden = back.hidden = editor.hidden = logout.hidden = true;
+  login.reset();
+  editor.hidden = logout.hidden = true;
   login.hidden = false;
   status.textContent = message;
 }
@@ -35,35 +34,18 @@ login.onsubmit = async event => {
   event.preventDefault();
   const button = login.querySelector("button");
   button.disabled = true;
-  email = login.elements.email.value.trim();
-  status.textContent = "Отправляем код…";
-  try {
-    await request("/auth/v1/otp", { email, create_user: true });
-    login.hidden = true;
-    verify.hidden = back.hidden = false;
-    status.textContent = "Введите одноразовый код из письма Supabase.";
-    verify.elements.code.focus();
-  } catch (error) {
-    status.textContent = error.status === 429
-      ? "Лимит отправки исчерпан. Попробуйте позже."
-      : "Не удалось отправить код. Проверьте адрес и подключение.";
-  } finally {
-    button.disabled = false;
-  }
-};
-back.onclick = () => signOut("Войдите в аккаунт администратора.");
-
-verify.onsubmit = async event => {
-  event.preventDefault();
-  const button = verify.querySelector("button");
-  button.disabled = back.disabled = true;
   status.textContent = "Проверяем доступ…";
+  const username = login.elements.username.value.trim().toLowerCase();
+  const password = login.elements.password.value;
+  login.elements.password.value = "";
   try {
-    const session = await request("/auth/v1/verify", {
-      email, token: verify.elements.code.value, type: "email"
+    if (!/^[a-z0-9_-]{1,40}$/.test(username)) {
+      status.textContent = "Неверный логин или пароль.";
+      return;
+    }
+    const session = await request("/auth/v1/token?grant_type=password", {
+      email: username + "@tindog.invalid", password
     });
-    verify.reset();
-    verify.hidden = back.hidden = true;
     token = session.access_token;
     if (await request("/rest/v1/rpc/tindog_admin", {}, token) !== true) {
       signOut("У этой учётной записи нет прав администратора.");
@@ -79,10 +61,10 @@ verify.onsubmit = async event => {
     });
   } catch (error) {
     if (!token && [400, 403].includes(error.status)) {
-      status.textContent = "Код неверный или просрочен. Попробуйте ещё раз.";
+      status.textContent = "Неверный логин или пароль.";
     } else signOut("Не удалось войти. Проверьте подключение.");
   } finally {
-    button.disabled = back.disabled = false;
+    button.disabled = false;
   }
 };
 

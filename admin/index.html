@@ -16,14 +16,10 @@
       <h1>Объявление</h1>
       <p id="status" role="status">Проверяем подключение…</p>
       <form id="login" hidden>
-        <label>Электронная почта<input name="email" type="email" autocomplete="username" required></label>
-        <button>Получить код</button>
-      </form>
-      <form id="verify" hidden>
-        <label>Код из письма<input name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10" required></label>
+        <label>Логин<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+        <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
         <button>Войти</button>
       </form>
-      <button id="back" type="button" hidden>Вернуться ко входу</button>
       <form id="editor" hidden>
         <div id="current" aria-live="polite"></div>
         <label>Текст на главной странице<textarea name="message" maxlength="240" rows="3" required></textarea></label>

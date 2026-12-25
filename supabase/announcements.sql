@@ -3,7 +3,7 @@ create schema if not exists tindog_private;
 revoke all on schema tindog_private from public, anon, authenticated;
 create table if not exists tindog_private.admin (
   singleton boolean primary key default true check (singleton),
-  email text not null check (email = lower(trim(email)))
+  user_id uuid not null references auth.users(id) on delete cascade
 );
 create table if not exists tindog_private.notice (
   singleton boolean primary key default true check (singleton),
@@ -25,7 +25,7 @@ create or replace function public.tindog_admin()
 returns boolean language sql stable security definer set search_path = '' as $$
   select exists(
     select 1 from tindog_private.admin a
-    join auth.users u on lower(u.email) = a.email
+    join auth.users u on u.id = a.user_id
     where u.id = auth.uid() and u.email_confirmed_at is not null
       and u.deleted_at is null and not u.is_anonymous
   );
